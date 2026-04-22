@@ -29,7 +29,7 @@ SpaceZilla provides a modern **GUI for the CCSDS CFDP protocol**, built on top o
 ## Community and Project Management
 - [[Contributing Guide]]
 - [[Wiki Guidelines]]
-- [[Roadmap]]
+- [[Future Work]]
 - [[Integrity and Team Practices]]
 - [[References]]
 
