@@ -10,290 +10,174 @@ For instructions on adding new GUI features, backend logic, IPC endpoints, or pe
 
 ---
 
-# Contributing — How to Add Features to SpaceZilla
+## Contents
+* [How to contribute](#how-to-contribute)
+* [Branching rules](#branching-rules)
+* [Creating a feature branch](#creating-a-feature-branch)
+* [Commit message guidelines](#commit-message-guidelines)
+* [Pull request process](#pull-request-process)
+* [Coding standards](#coding-standards)
+* [Documentation standards](#documentation-standards)
+* [Testing your changes](#testing-your-changes)
+* [Where to get help](#where-to-get-help)
 
-This guide shows you which files to edit and how the layers connect. If you're adding a new feature, start here.
+---
 
-## How SpaceZilla is Wired Together
+## How to contribute
+
+All contributions must go through pull requests.  
+No one commits directly to `main`.
+
+General workflow:
+1. Pull the latest `main`
+2. Create a feature or fix branch
+3. Make changes locally
+4. Test your changes
+5. Commit with clear messages
+6. Push your branch
+7. Open a pull request
+8. Request review
+9. Merge after approval
+
+For CI/CD details, see the [[DevOps and GitOps Workflow]] page.
+
+---
+
+## Branching rules
+
+SpaceZilla uses a structured branching strategy:
+
+| Type | Pattern | Purpose |
+|------|---------|---------|
+| Feature | `feature/<team>-*` | New features |
+| Fix | `fix/*` | Bug fixes |
+| Docs | `docs/*` | Documentation updates |
+| Hotfix | `hotfix/*` | Urgent fixes |
+
+Examples:
+
+feature/frontend-file-queue  
+feature/backend-cfdp-put  
+fix/gui-freeze  
+docs/update-user-guide  
+
+
+---
+
+## Creating a feature branch
+
+Always branch from the latest `main`:
+
+git checkout main  
+git pull origin main  
+git checkout -b feature/frontend-new-panel  
+
+Keep branches focused on a single feature or fix.
+
+---
+
+## Commit message guidelines
+
+Use clear, descriptive commit messages.
+
+Recommended format:
 
 ```
-┌─────────────────────────────────────────────────────┐
-│  One SpaceZilla process                             │
-│                                                     │
-│  main.py                                            │
-│    └── Controller (controller.py)                   │
-│          ├── frontend/         ← shows GUI windows  │
-│          ├── backend/          ← manages Docker     │
-│          ├── store/            ← reads/writes JSON  │
-│          └── IPC server        ← FastAPI on 127.0.0.1│
-│                                                     │
-└─────────────────────────────────────────────────────┘
+<type>: <short description>
 ```
 
-**Key rule:** The controller is the hub. The GUI doesn't call backend functions directly — it goes through the controller's IPC server (HTTP requests to localhost).
+Examples:
 
-## Adding a New GUI Feature
+feat: add CFDP progress bar  
+fix: correct pyion import path  
+docs: update Getting started with Docker section  
 
-Example: adding a "Check Transfer Status" button.
 
-### Step 1 — Edit the .ui file
+Avoid vague messages like “updates” or “fix stuff”.
 
-Open `frontend/SpaceZilla_ver0/SpaceZilla_ver0.ui` in Qt Designer and add your button/widget.
+---
 
-Then regenerate the Python code:
+## Pull request process
 
-```bash
-pyside6-uic frontend/SpaceZilla_ver0/SpaceZilla_ver0.ui -o frontend/SpaceZilla_ver0/ui_spacezilla.py
-```
+Before opening a PR:
+* Ensure your branch is up to date with `main`
+* Run tests locally
+* Confirm the application launches without errors
 
-### Step 2 — Wire the button in spacezilla_main.py
+A good PR includes:
+* What changed
+* Why it changed
+* How it was tested
+* Screenshots (for UI changes)
 
-In `frontend/SpaceZilla_ver0/spacezilla_main.py`, connect the button's signal to a handler:
+PRs require:
+* At least one approval  
+* All CI checks passing  
 
-```python
-# In __init__:
-self.window.btnCheckStatus.clicked.connect(self.check_status)
+For CI behavior, see [[DevOps and GitOps Workflow]].
 
-# New method:
-def check_status(self):
-    # Call the IPC server to get status from the backend
-    import httpx
-    response = httpx.get(f"http://127.0.0.1:{self.ipc_port}/transfer-status")
-    status = response.json()
-    # Update the UI with the result
-    self.window.lblStatus.setText(status["message"])
-```
+---
 
-### Step 3 — Add an IPC endpoint in controller.py
+## Coding standards
 
-The GUI calls the controller over HTTP. Add a route to the FastAPI app:
+### Python
+* Follow PEP 8
+* Use descriptive names
+* Keep functions small
+* Add docstrings and comments where needed
 
-```python
-# In controller.py, near the existing /health endpoint:
+### GUI (PySide6)
+* Separate UI logic from backend logic
+* Avoid heavy logic inside button callbacks
+* Use signals/slots appropriately
 
-@ipc_app.get("/transfer-status")
-def transfer_status():
-    """Return the current transfer status."""
-    # Call a backend function, read from store, etc.
-    return {"message": "idle", "active_transfers": 0}
-```
+### Backend (pyion / ION)
+* Wrap pyion calls in helper functions
+* Log errors clearly
+* Avoid duplicating ION configuration logic
 
-### Step 4 — Add backend logic if needed
+---
 
-If the feature needs to talk to Docker or ION, add a function in `backend/__init__.py`:
+## Documentation standards
 
-```python
-def get_container_stats(container_id: str) -> dict:
-    """Get CPU/memory stats for a running container."""
-    result = subprocess.run(
-        ["docker", "stats", "--no-stream", "--format", "json", container_id],
-        capture_output=True, text=True,
-    )
-    return json.loads(result.stdout)
-```
+SpaceZilla uses a consistent wiki style:
+* Sentence case for headings
+* `##` for all section headers
+* Short lead‑in sentences before code blocks
+* Cross‑link to other pages when helpful
+* Keep pages focused on one topic
 
-Then call it from the IPC endpoint in controller.py.
+Update documentation whenever:
+* A feature is added
+* Behavior changes
+* Setup instructions change
 
-## Adding a New IPC Endpoint
+---
 
-All IPC endpoints live in `controller.py` on the `ipc_app` FastAPI object.
+## Testing your changes
 
-### GET endpoint (read data)
+Before submitting a PR:
 
-```python
-@ipc_app.get("/queue")
-def get_queue():
-    """Return the current file transfer queue."""
-    # Access controller state or call store/backend functions
-    return {"files": [...]}
-```
+### Manual installation workflow
+Use this if working with:
+* ION
+* pyion
+* CFDP internals
 
-### POST endpoint (trigger an action)
+Test by:
+* Running `ionstart`
+* Sending a file through the GUI
+* Checking logs and CFDP states
 
-```python
-from pydantic import BaseModel
+### Docker workflow
+Use this for:
+* GUI changes
+* Python logic
+* Entry‑point behavior
 
-class SendRequest(BaseModel):
-    file_path: str
-    destination: str
+Run:
 
-@ipc_app.post("/send")
-def send_file(req: SendRequest):
-    """Queue a file for transfer."""
-    # Trigger backend action
-    return {"status": "queued", "file": req.file_path}
-```
-
-### Calling it from the GUI
-
-```python
-import httpx
-
-# GET
-response = httpx.get(f"http://127.0.0.1:{self.ipc_port}/queue")
-data = response.json()
-
-# POST
-response = httpx.post(
-    f"http://127.0.0.1:{self.ipc_port}/send",
-    json={"file_path": "/tmp/photo.jpg", "destination": "node-2"},
-)
-```
-
-## Adding a New Backend Feature
-
-Backend functions live in `backend/__init__.py`. They shell out to the Docker CLI via `subprocess`.
-
-1. Add your function in `backend/__init__.py`
-2. Wire it to an IPC endpoint in `controller.py`
-3. The GUI calls the endpoint via HTTP
-
-**Logging:** Use `from runtime_logger import get_logger` for status messages — don't use `print()`. The logger writes to both the terminal and `logs/spacezilla.log` with timestamps. See `backend/__init__.py` for the pattern.
-
-Example — restarting a container:
-
-```python
-# backend/__init__.py
-def restart_container(container_id: str) -> None:
-    """Restart a running container."""
-    subprocess.run(["docker", "restart", container_id], check=True)
-```
-
-```python
-# controller.py
-@ipc_app.post("/restart")
-def restart():
-    if ctrl._container_id:
-        backend.restart_container(ctrl._container_id)
-    return {"status": "restarted"}
-```
-
-## Adding New Persistent Data
-
-All data lives as JSON files under `~/.local/share/SpaceZilla/` (or the OS equivalent). The `store/` package handles reading and writing.
-
-### Per-node data
-
-Each node has its own directory: `nodes/{node_id}/`
-
-To add a new per-node file (e.g. `transfers.json`):
-
-1. Add a dataclass in `store/models.py`:
-   ```python
-   @dataclass
-   class TransferLog:
-       node_id: str
-       transfers: list[dict] = field(default_factory=list)
-   ```
-
-2. Add a path helper in `store/paths.py`:
-   ```python
-   def node_transfers_path(node_id: str) -> Path:
-       return node_dir(node_id) / "transfers.json"
-   ```
-
-3. Add load/save functions in `store/nodes.py`:
-   ```python
-   def load_transfers(node_id: str) -> TransferLog:
-       path = node_transfers_path(node_id)
-       data = json.loads(path.read_text())
-       return TransferLog(**data)
-
-   def save_transfers(node_id: str, log: TransferLog) -> None:
-       path = node_transfers_path(node_id)
-       path.write_text(json.dumps(asdict(log), indent=2) + "\n")
-   ```
-
-4. Re-export in `store/__init__.py`
-
-### App-wide data
-
-Global settings live in `global/settings.json`. To add a new global setting, add a field to `GlobalSettings` in `store/models.py`:
-
-```python
-@dataclass
-class GlobalSettings:
-    theme: str = "default"
-    log_level: str = "INFO"
-    auto_connect: bool = True  # ← new field
-```
-
-## Adding a New Node Picker Form Field
-
-The Node Picker form is driven by `store/rc_fields.py`. To add a new field:
-
-1. Add an entry to the `RC_FIELDS` list:
-   ```python
-   {
-       "name": "max_bundle_size",
-       "label": "Max Bundle Size (bytes)",
-       "type": "int",
-       "default": 65536,
-   },
-   ```
-
-2. The Node Picker automatically picks it up and renders a form input for it.
-
-3. If the value needs to be stored in `NodeConfig`, add a field to the dataclass in `store/models.py` and update `create_node()` in `store/nodes.py` to extract it.
-
-## Quick Reference — How Layers Communicate
-
-| From | To | How | Example |
-|------|----|-----|---------|
-| GUI button | Controller | HTTP to `127.0.0.1:{port}` | `httpx.get(f"http://127.0.0.1:{port}/health")` |
-| Controller | Backend | Direct function call | `backend.start_container(config)` |
-| Controller | Store | Direct function call | `store.load_config(node_id)` |
-| Controller | Frontend | Direct function call | `frontend.show_main_window(node_id, port)` |
-| Frontend | Store | Direct function call | `store.list_nodes()` |
-| Controller | New process | `subprocess.Popen` | `ctrl.spawn_peer()` |
-| Backend | Docker | `subprocess.run` | `subprocess.run(["docker", "start", ...])` |
-
-## Error Handling
-
-SpaceZilla follows a consistent pattern for handling failures:
-
-- **`controller.boot()` returns a bool.** If anything goes wrong (Docker down, container won't start, etc.), it logs the error, cleans up any partially-started resources via `shutdown()`, and returns `False`. Callers check the return value.
-
-- **Node Picker checks boot results.** If `boot()` returns False, the Node Picker shows a `QMessageBox.warning()` and stays open so the user can try again. If a node was just created and boot fails, the Node Picker deletes it from disk so it doesn't show up as a phantom entry next launch.
-
-- **Docker is checked on startup.** `check_docker_available()` in `node_picker.py` calls `backend.check_docker()` (runs `docker info`). If Docker is down, it prompts the user to start it. If the user declines, Boot/Create buttons are disabled with an error message.
-
-- **When adding new features that can fail:** catch exceptions, clean up partial state, return a success/failure indicator, and surface the error to the user via `QMessageBox`.
-
-- **Don't block the Qt main thread.** Any operation that takes more than ~100ms (Docker builds, network calls, subprocess waits) must run in a `QThread`. Use the `_BootWorker` pattern in `frontend/node_picker.py` as a reference — spawn a `QThread`, show a `QProgressDialog`, and handle the result via a signal. This is why boot doesn't freeze the GUI.
-
-## Dev Troubleshooting
-
-- **Docker image not built** — `docker build -t spacezilla-ion -f docker/pyion_v414a2.dockerfile docker/`
-- **Phantom nodes in store** — Delete from `~/.local/share/SpaceZilla/nodes/`
-- **Container name conflict** — `docker rm spacezilla-<node_id_prefix>` to remove stale containers
-- **"Could not start Docker automatically"** — On Linux, make sure `pkexec` and `systemctl` are available. On macOS/Windows, make sure Docker Desktop is installed.
-
-## Extending ION Configuration
-
-The ionstart.rc file is generated from a template in `backend/rc_generator.py`. To add new ION configuration options:
-
-1. Add a field to `RC_FIELDS` in `store/rc_fields.py` — the New Node form picks it up automatically
-2. Add the `{placeholder}` to `_RC_TEMPLATE` in `backend/rc_generator.py`
-3. Extract the value in `generate_rc()` and pass it to `.format()`
-
-The template uses the ionstart format documented at https://github.com/nasa-jpl/ION-DTN.
-
-## Running Tests
-
-```bash
-# All tests
-uv run pytest tests/ -v
-
-# Just store tests
-uv run pytest tests/test_store.py -v
-
-# Just node picker tests
-uv run pytest tests/test_node_picker.py -v
-```
-
-Tests use temporary directories so they never touch real data. See `tests/conftest.py` for the fixture that makes this work.
-
+uv run main.py
 
 ---
 
