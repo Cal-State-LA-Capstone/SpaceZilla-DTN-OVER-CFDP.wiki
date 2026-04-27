@@ -27,7 +27,7 @@ To connect to the testbed remotely:
 3. TailScale primarily is driven through its browser client. To access the testbed's tail-net, go to ["TailScale"](https://tailscale.com/).
 4. Connect to the testbed via SSH using `ssh device-name@device_ip`, where `device-name` is the name given to the device (found under the `Machines` tab) and `device-ip` is the IP provided to that specified device (should be in the form of `100.X.X.X`).
 > [!NOTE]
-> We designed the tail-net to have sequential remote access between all nodes in the testbed under the basis of security and to avoid complicating remote usage. You should only remote into the `Earth` node then subsequently remote into any of the other three nodes to access those other nodes.
+> We designed the tail-net to have chained-access between all nodes in the testbed under the basis of security and to avoid complicating remote usage. You should only remote into the `Earth` node then subsequently remote into any of the other three nodes to access those other nodes.
 
 
 As per last year's project's wiki:
