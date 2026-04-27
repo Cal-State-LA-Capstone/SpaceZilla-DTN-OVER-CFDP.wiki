@@ -29,6 +29,8 @@ To connect to the testbed remotely:
 > [!NOTE]
 > We designed the tail-net to have chained-access between all nodes in the testbed under the basis of security and to avoid complicating remote usage. You should only remote into the `Earth` node then subsequently remote into any of the other three nodes to access those other nodes.
 
+Also, the most common issue regarding TailScale is that the Earth node may disconnect from the tail-net (either from being powered off or some other system reconfiguration done on that node). To resolve this, run `ssh tailscale up` to bring the node back online within the tail-net.
+
 
 As per last year's project's wiki:
 | Hostname | IP Address | user | Description |
