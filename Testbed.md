@@ -15,10 +15,9 @@ The testbed itself is comprised of a physical cluster of **4 Raspberry PI 5** bo
 
 ## JPL Testbed
 <!-- How to connect to or simulate JPL testbed -->
-####Remote Access
 Using the testbed is as easy as simply showing up to the Advanced Electronics Lab on campus and going to the station with our network rack present (if it's still there of course and hasn't been discarded). The Raspberry PI connected to the monitor should always be on so you should be able to turn on the monitor and login to the PI.
 
-####Remote Access
+###Remote Access
 If you cannot access the testbed physically, there is a remote connection option put in place using TailScale. We use TailScale in order to establish a secure connection to the testbed without the need for your device to exist within the localized network the testbed exists within.
 
 To connect to the testbed remotely:
@@ -33,7 +32,7 @@ To connect to the testbed remotely:
 
 Also, the most common issue regarding TailScale is that the Earth node may disconnect from the tail-net (either from being powered off or some other system reconfiguration done on that node). To resolve this, run `ssh tailscale up` to bring the node back online within the tail-net.
 
-####IP Configuration
+###IP Configuration
 As per last year's project's wiki:
 | Hostname | IP Address | user | Description |
 | - | - | - | - |
