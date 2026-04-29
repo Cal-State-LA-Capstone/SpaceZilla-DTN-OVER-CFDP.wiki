@@ -11,7 +11,8 @@ The testbed itself is comprised of a physical cluster of **4 Raspberry PI 5** bo
 
 ## Local Testbed Setup
 <!-- How to run ION locally for testing -->
--- get from primer doc --
+Refer to the [CFDP Primer](https://docs.google.com/document/d/1-qQO7-bckqFJY9f6TjFUvzCOPbOpdX1l-IzOMxJQMTo/edit?tab=t.0) for local testbed setup.
+For the most optimal setup, your personal device should run the latest version of Ubuntu. You may also run a VM to virtualize an Ubuntu operating system to setup ION on your personal device. Ensure that you consistently save your VM images any time you close your VM as leaving a VM image unsaved may lead to unintended behavior.
 
 ## JPL Testbed
 <!-- How to connect to or simulate JPL testbed -->
@@ -49,13 +50,14 @@ As per last year's project's wiki:
 
 ## Test Scenarios
 <!-- List of test cases -->
+Our test cases that we opted for are centered around the premise of testing our application within celestial network environments. As such, the following test cases all test for file transmission capabilities between expected node-to-node structures along with other common network configurations that may be present.
 Test Cases:
 
-- Local GUI to GUI
-- Local GUI -> Unknown Node -> Local GUI
-- Local GUI -> Unknown Node -> Unknown Node -> Local GUI
-- Local GUI to Separate VLAN to GUI
-- Local GUI to Externa GUI (Separate Public Network)
+1.) Local GUI to GUI
+2.) Local GUI -> Unknown Node -> Local GUI
+3.) Local GUI -> Unknown Node -> Unknown Node -> Local GUI
+4.) Local GUI to Separate VLAN to GUI
+5.) Local GUI to Externa GUI (Separate Public Network)
 
 ## Expected Outputs
 <!-- What correct behavior looks like -->
