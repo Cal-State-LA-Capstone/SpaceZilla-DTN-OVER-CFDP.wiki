@@ -64,10 +64,10 @@ Test Cases:
 For all expected output, it is assumed that both end devices and intermediary nodes have the latest version of their respective operating system as well as all necessary frameworks and libraries necessary to operate within an ION environment.
 
 1. Localized file transfer between GUI to GUI should operate normally with no delays or errors.
-2. 
-3. 
-4. 
-5. 
+2. File transfer from one local GUI to another is expected to have no delay best case scenario and minimal delay (assuming the unknown node has optimal throughput capabilities). Send and receiving files should fully transmit, transmission pauses should occur with minimal propagation delay, and contact list updates should happen within a acceptable time frame.
+3. Similar to 2 with propagation and transmission delay times increased to a moderate level relative to the distance that these nodes are located at (simulated through predefined time delays).
+4. Transmission of a file via a VLAN should work similarly to that of 1, where all nodes/devices in the VLAN (assuming there exists more than one node/devices) should propagate throughout the VLAN within a acceptable time frame. 
+5. A localized GUI to a separate GUI that exists within a another network is dependent on the configuration, topology, and size of the network a file will be transmitting through in between both endpoints. All functionalities of the GUI should operate as normal with variable transmission and propagation delays dependent on the aforementioned parameters. 
 
 ## Testbed Specifications & Additional Information
 - Raspberry PI 5 (x 4)
