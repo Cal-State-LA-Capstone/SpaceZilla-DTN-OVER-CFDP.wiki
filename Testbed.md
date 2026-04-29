@@ -53,36 +53,43 @@ As per last year's project's wiki:
 Our test cases that we opted for are centered around the premise of testing our application within celestial network environments. As such, the following test cases all test for file transmission capabilities between expected node-to-node structures along with other common network configurations that may be present.
 Test Cases:
 
-1.) Local GUI to GUI
-2.) Local GUI -> Unknown Node -> Local GUI
-3.) Local GUI -> Unknown Node -> Unknown Node -> Local GUI
-4.) Local GUI to Separate VLAN to GUI
-5.) Local GUI to Externa GUI (Separate Public Network)
+1. Local GUI to GUI
+2. Local GUI -> Unknown Node -> Local GUI
+3. Local GUI -> Unknown Node -> Unknown Node -> Local GUI
+4. Local GUI to Separate VLAN to GUI
+5. Local GUI to External GUI (Separate Public Network)
 
 ## Expected Outputs
 <!-- What correct behavior looks like -->
+For all expected output, it is assumed that both end devices and intermediary nodes have the latest version of their respective operating system as well as all necessary frameworks and libraries necessary to operate within an ION environment.
+
+1. Localized file transfer between GUI to GUI should operate normally with no delays or errors.
+2. 
+3. 
+4. 
+5. 
 
 ## Testbed Specifications & Additional Information
-- Raspberry PI 5 (x4)
+- Raspberry PI 5 (x 4)
 - NetGear GS308
 - GL.iNet Slate 7 (GL-BE3600)
 - 120 cm RJ45 CAT-6 Ethernet Patch Cable
-- 14.5 cm RJ45 CAT-6 Ethernet Patch Cable (x4)
-- USB-C to USB-C Power Cables (x5)
+- 14.5 cm RJ45 CAT-6 Ethernet Patch Cable (x 4)
+- USB-C to USB-C Power Cables (x 5)
 - 12V 0.5A AC/DC Power Adapter 
 - Dell SE2722HX 27" Full HD Monitor
 - Dell SK-8115 Wired Mechanical Keyboard
 - Acer MOANUOA Wired Mouse (M-0037-O)
 - PLA Filament Network Rack Frame with Internally Threaded Bolt Holes
-- PLA Filament Raspberry PI 5 Rack Mount Insert (x4)
+- PLA Filament Raspberry PI 5 Rack Mount Insert (x 4)
 - PLA Filament Rack Mount Faceplate
-- PLA Filament Rack Mount Faceplate Cover (x4)
+- PLA Filament Rack Mount Faceplate Cover (x 4)
 - PLA Filament NetGear GS308 Rack Mount
 - PLA Filament GL.iNet Slate 7 Rack Mount
-- Button Head Socket Screw (0.5 cm diameter, 2 cm length) (x16)
-- Flat Head Socket Screw (0.3 cm diameter, 1 cm length) (x8)
-- Screw Washer (1 cm diameter) (x10)
-- Hex Nut (0.8 cm width vertex-to-vertex) (x16)
+- Button Head Socket Screw (0.5 cm diameter, 2 cm length) (x 16)
+- Flat Head Socket Screw (0.3 cm diameter, 1 cm length) (x 8)
+- Screw Washer (1 cm diameter) (x 10)
+- Hex Nut (0.8 cm width vertex-to-vertex) (x 16)
 
 For future teams/contributors:
 I highly encourage you to modify the testbed in any way you see fit (if you're able to access the testbed physically). Going from what it had initially been (a spaghetti of power and ethernet cables haphazardly thrown together with some microcontroller boards) to what it is now is an incredible improvement, however it still needs some work. For example, the wire management can be cleaner and the rack itself can be extended to allow for more mounts to be added, just to name a few. I know that there aren't a lot opportunities to physically build something within the realm of CS/Networks, so if you feel more inclined to go hands-on or are just generally a hands-on kind-of person I'd suggest trying your hand at some kind of modification, no matter how small they may be. I think this would make you stand out more within a large pool of job applicants, making you a more versatile, multi-disciplinary candidate compared to others. If you decide to tackle this, get familiar with the MakerSpace on campus; they've got all sorts of tools and machines free to use. 
