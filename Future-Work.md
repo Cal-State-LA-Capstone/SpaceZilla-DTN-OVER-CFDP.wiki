@@ -2,13 +2,13 @@ This section outlines potential improvements and enhancements that can be made t
 
 
 
-### Architectural stability
+## Architectural stability
 Any future development should maintain the existing architecture and containerized design.  
 For details on the current system structure, see the [[Architecture and design]] page.
 
 ---
 
-### Potential enhancements
+## Potential enhancements
 
 - **Improved file search algorithm**  
   The current search logic can impact performance when handling large directories.  
@@ -24,7 +24,7 @@ For details on the current system structure, see the [[Architecture and design]]
 
 ---
 
-### Long‑term considerations
+## Long‑term considerations
 Future work should continue to prioritize:
 
 - Stability of the containerized ION environment  
