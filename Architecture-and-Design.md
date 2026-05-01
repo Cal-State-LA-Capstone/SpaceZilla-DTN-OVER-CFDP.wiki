@@ -68,27 +68,25 @@ This prepares the GUI for user interaction.
 The user selects or creates a node.
 
 The Node Picker provides:
-- Node ID  
-- Node configuration  
-- Storage paths  
-- Theme + settings  
-- Contact list  
-- Any additional runtime parameters  
-
-This input is passed back to the Controller through IPC.
-
+- Node Number
+- Entity ID
+- BP endpoint
+- Peer address
+- Any additional runtime parameters
+  
+This information is passed back to the controller using python logic
 ---
 
 ### Step 03 — Backend Initialization via Facade + PyionAdapter
-The Controller sends the Node Picker input to the backend through the **Controller (API) IPC**.
+The Controller sends the Node Picker input to the backend through the **BackendFacade**.
 
 The backend pipeline includes:
 
-- **backend/__init__.py** — core backend logic  
-- **backendfacade** — stable interface between Controller and backend  
-- **PyionAdapter** — prepares ionstart.rc, config, and container environment  
+- **rc_generator** — takes node configs and generates the ionstart.rc file, which contains all the ION configuration commands that tell ION how to set up the network  
+- **docker_backend** — builds the docker image if it doesnt exist yet then it starts the container. The container gets the ionstart.rc mounted inside and a random host port is assigned and sent back to the controller
+- **PyionAdapter** — This stores the containers port and sends a POST/connect HTTP request to ion_server.py inside the container and tells it to open the BP endpoint and CFDP entity using pyion
 
-The backend loads **Local Items**:
+The store module loads **Local Items**:
 - Settings  
 - Contact list  
 - Themes  
@@ -118,7 +116,6 @@ At this point, the node is fully operational.
 ### Controller (API + IPC)
 - Orchestrates the entire startup flow  
 - Manages IPC between GUI and backend  
-- Spawns and stops containers  
 - Coordinates all runtime components  
 
 ### Frontend
@@ -128,10 +125,13 @@ At this point, the node is fully operational.
 - Sends requests to Controller  
 
 ### Backend + Facade + PyionAdapter
+- Spawns and stops containers  
 - Builds/starts/stops containers  
 - Generates ionstart.rc  
-- Loads local settings  
 - Manages ION/PyION integration inside the container  
+
+### Store
+- Loads local settings  
 
 ### Container (ion_server.py)
 - Runs ION inside an isolated environment  
@@ -142,11 +142,10 @@ At this point, the node is fully operational.
 
 ## Local Items & Configuration
 
-The Controller and backend both interact with local configuration files:
+The Controller and store module both interact with local configuration files:
 
 - **settings.json**  
 - **contact list**  
-- **themes**  
 - **ionstart.rc** (generated per node)  
 
 These files define the node’s identity, appearance, and ION behavior.
@@ -158,7 +157,7 @@ These files define the node’s identity, appearance, and ION behavior.
 Docker provides:
 - **Isolation** — each node has its own container  
 - **Reproducibility** — identical ION environments across machines  
-- **Safety** — no system‑wide ION installation required  
+- **Safety** — no system‑wide ION or Pyion installation required  
 - **Portability** — works across Linux, macOS, Windows  
 - **Clean lifecycle** — containers start and stop with the Controller  
 
