@@ -6,7 +6,6 @@ This section outlines potential improvements and enhancements that can be made t
 Any future development should maintain the existing architecture and containerized design.  
 For details on the current system structure, see the [[Architecture and design]] page.
 
----
 
 ## Potential enhancements
 
@@ -22,7 +21,6 @@ For details on the current system structure, see the [[Architecture and design]]
   Without it, the RC file may load incorrectly.  
   Ideally, users should only need to enter receiver information in the contacts list, without requiring a pre‑created node entry.
 
----
 
 ## Long‑term considerations
 Future work should continue to prioritize:
