@@ -1,11 +1,89 @@
-Before you run our application, you will need to run 'uv sync' to make sure you have all the correct dependencies that were used to create SpaceZilla. 
+## Configuration
+This page explains the system requirements and environment expectations needed to run SpaceZilla successfully. These configurations ensure that all dependencies, containers, and UI components behave consistently across different platforms.
 
-You must also have docker installed in order to use SpaceZilla.
+---
 
-If you are using WSL then you will not be able to see some of the designs for the buttons. For example, the pause, cancel, and resume buttons have markings on them corresponding to their action, but WSL wont allow you to see them.
+## Contents
+* [Python & Dependencies](#python--dependencies)
+* [Docker Requirements](#docker-requirements)
+* [WSL Display Limitations](#wsl-display-limitations)
+* [ION & PyION Handling](#ion--pyion-handling)
+* [First‑Time Startup Duration](#first-time-startup-duration)
+* [Related pages](#related-pages)
+* [Next steps](#next-steps)
 
-The user will not need to have ION or Pyion installed as the docker takes care of that inside the container.
+---
 
-If it is your first time using SpaceZilla then it will take about 10-15 minutes to boot up your first node. Any future node you create or boot up will take about 30 seconds up to one minute.
+## Python & Dependencies
 
-SpaceZilla uses python 3.13+
+SpaceZilla requires **Python 3.13+**.
+
+Before running the application for the first time, install all dependencies using:
+
+```bash
+uv sync
+``` 
+This ensures your environment matches the exact versions used during development.
+
+## Docker Requirements
+SpaceZilla uses Docker to run ION inside a containerized environment.
+
+You must have:
+
+- Docker Engine (Linux)
+
+- Docker Desktop (Windows/macOS)
+
+installed and running before launching SpaceZilla.
+
+If Docker is not running, SpaceZilla will prompt you to start it.
+
+## WSL Display Limitations
+If you are running SpaceZilla inside WSL, some UI elements may not render correctly.
+
+Specifically:
+
+- Pause
+
+- Cancel
+
+- Resume
+
+buttons may appear without their icon markings due to WSL’s limited Qt rendering support.
+
+This does not affect functionality — only the visual appearance.
+
+## ION & PyION Handling
+Users do not need to install ION or PyION manually.
+
+SpaceZilla handles all ION/PyION setup inside the Docker container, ensuring:
+
+- Consistent behavior across machines
+
+- No system‑level dependencies
+
+- No manual configuration required
+
+## First‑Time Startup Duration
+When running SpaceZilla for the first time:
+
+- Booting your first node may take 10–15 minutes  
+  (Docker must build the container image)
+
+After the initial build:
+
+- Any future node creation or startup typically takes 30 seconds to 1 minute
+
+This is normal and expected.
+
+---
+## Next steps
+After reviewing the Configuration page, you may want to continue with:
+
+- [[Getting started]] — how to install, launch, and run SpaceZilla
+
+- [[Architecture and design]] — how the containerized node service works
+
+- [[Development guide]] — how to build and develop SpaceZilla locally
+
+These pages provide the context needed to understand how SpaceZilla initializes, configures its environment, and prepares the containerized ION node for operation.
