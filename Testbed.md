@@ -1,3 +1,19 @@
+This page describes the physical and virtual testbed used to validate SpaceZilla’s behavior in delay‑tolerant networking environments. It includes hardware details, remote access instructions, test scenarios, expected outputs, and additional notes for future contributors.
+
+---
+
+## Contents
+* [Overview](#overview)
+* [Local Testbed Setup](#local-testbed-setup)
+* [JPL Testbed](#jpl-testbed)
+  * [Remote Access](#remote-access)
+  * [IP Configuration](#ip-configuration)
+* [Test Scenarios](#test-scenarios)
+* [Expected Outputs](#expected-outputs)
+* [Testbed Specifications & Additional Information](#testbed-specifications--additional-information)
+
+---
+
 ## Overview
 <!-- Purpose of the testbed -->
 The testbed provides an accessible simulation environment for testing SpaceZilla functionalities within different predefined scenarios. Through the testbed, we can showcase the behavior of SpaceZilla and its accuracy to our expected outcomes, ensuring that our application meets the quality standards for a file transfer protocol deployed within a high-latency, delay-prone network. Configuration, management, and maintenance over the testbed and its components/sub-components are handled by a corresponding testbed sub-team, of whom concurrently oversee the integration pipeline automation (DevOps Workflow) regarding feature development.
@@ -91,5 +107,24 @@ For all expected output, it is assumed that both end devices and intermediary no
 - Screw Washer (1 cm diameter) (x 10)
 - Hex Nut (0.8 cm width vertex-to-vertex) (x 16)
 
-For future teams/contributors:
-I highly encourage you to modify the testbed in any way you see fit (if you're able to access the testbed physically). Going from what it had initially been (a spaghetti of power and ethernet cables haphazardly thrown together with some microcontroller boards) to what it is now is an incredible improvement, however it still needs some work. For example, the wire management can be cleaner and the rack itself can be extended to allow for more mounts to be added, just to name a few. I know that there aren't a lot opportunities to physically build something within the realm of CS/Networks, so if you feel more inclined to go hands-on or are just generally a hands-on kind-of person I'd suggest trying your hand at some kind of modification, no matter how small they may be. I think this would make you stand out more within a large pool of job applicants, making you a more versatile, multi-disciplinary candidate compared to others. If you decide to tackle this, get familiar with the MakerSpace on campus; they've got all sorts of tools and machines free to use. 
+---
+
+### Notes for Future Contributors
+Feel free to modify or improve the physical testbed if you have access. The current setup is a major improvement over previous years, but there is still room for enhancements such as:
+
+- Cleaner wire management  
+- Expanded rack space  
+- Additional mounts or modular components  
+
+---
+## Next steps
+
+After reviewing the Testbed page, you may want to continue with:
+
+* [[Architecture and design]] — how SpaceZilla’s containerized node service operates  
+* [[Development guide]] — developer setup, architecture internals, and testing workflow  
+* [[Feature development guide]] — how to add new GUI, backend, and IPC features  
+* [[DevOps and GitOps Workflow]] — CI/CD pipeline, branching strategy, and integration practices  
+
+These pages provide the broader context needed to understand how SpaceZilla is developed, tested, and validated across both local and physical testbed environments.
+
